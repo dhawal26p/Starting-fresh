@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starting Fresh</title>
+<meta name="claude:search" content="A scroll-driven comic strip in the style of a vintage Sunday newspaper. Two original cartoon friends walk toward each other along an ink line, a scribble cloud gets tapped away, and they meet at a cafe table with two coffees. It ends with a perforated cafe bill you can pick an order on and stamp. Similar to an interactive greeting card or a scrollytelling comic.">
+<meta name="theme-color" content="#FAF6EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#FAF6EE;--card:#FFFDF7;--ink:#1C1B18;--y:#F6C927;--r:#D62828;--mut:#615c52;--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .09 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2{font-family:var(--serif);font-weight:650;line-height:1.05;margin:0;letter-spacing:-.015em;font-variation-settings:"opsz" 144}
+p{margin:0}button{font:inherit;color:inherit}
+.mono,.lab{font-family:var(--mono)}
+.lab{font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px}
+.lab::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--r);border:2px solid var(--ink);flex:none}
+.o{stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5.4s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.1)}}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.snd{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:40;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 11px;border:2px solid var(--ink);border-radius:99px;background:var(--card);font:500 13px var(--mono);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.snd svg{width:20px;height:20px}
+.snd .on{display:none}.snd[aria-pressed=true]{background:var(--y)}
+.snd[aria-pressed=true] .on{display:block}.snd[aria-pressed=true] .off{display:none}
+</style>
+<button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Toggle background music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg>
+  <span id="sndt">Sound off</span>
+</button>
+
+<style>
+.cover{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;gap:14px;max-width:860px;margin:0 auto;padding:70px max(16px,5vw) 16px}
+.meta{display:flex;justify-content:space-between;gap:12px;font:500 13px var(--mono);border-bottom:5px double var(--ink);padding-bottom:9px}
+#issue{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cover h1{font-size:clamp(44px,12.4vw,76px);font-weight:700}
+.cover h1 em{display:block;font-style:italic;font-weight:420;font-size:.44em;letter-spacing:0;margin-bottom:.12em}
+.sub{font-size:17px;color:#3b3833;max-width:36ch}
+.panel{position:relative;border:3px solid var(--ink);border-radius:3px;box-shadow:5px 5px 0 var(--ink);background:radial-gradient(circle,rgba(214,40,40,.15) 1.2px,transparent 1.7px) 0 0/8px 8px,var(--card)}
+.cp{flex:none;aspect-ratio:304/300;max-height:54vh;max-height:54svh;margin-block:auto}
+.cp svg{position:absolute;inset:0;width:100%;height:100%}
+.cue{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;font:500 13px var(--mono);color:var(--ink);text-decoration:none;margin-top:4px}
+.cue i{width:2px;height:22px;background:var(--ink);transform-origin:top;animation:cue 1.9s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(10px);opacity:0}}
+</style>
+<header class="cover">
+  <div class="meta"><span id="issue" data-k="issue">ISSUE NO. 02 • CLEAN SLATE</span><span>Dec 2026</span></div>
+  <h1><em data-k="vol">Vol. II:</em> <span data-k="title">Starting Fresh</span></h1>
+  <p class="sub" data-k="sub">Two people, one honest reset, and a table at ICH.</p>
+  <div class="panel cp">
+    <svg id="coverArt" viewBox="28 -50 304 300" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Two cartoon friends standing at either end of an ink path, with a small flag marking halfway">
+      <circle cx="180" cy="150" r="64" fill="#F6C927"/>
+      <path class="o" d="M40 84c-10 0-10-15 1-15c1-11 16-13 21-5c6-8 20-5 19 6c10 0 10 14 0 14Z" fill="#FFFDF7"/>
+      <path class="o" d="M268 56c-8 0-8-12 1-12c1-9 13-10 17-4c5-6 16-4 15 5c8 0 8 11 0 11Z" fill="#FFFDF7"/>
+      <path class="o" d="M10 232.5Q60 230.6 122 232.2" fill="none"/>
+      <path d="M126 232H234" stroke="#1C1B18" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 8" fill="none"/>
+      <path class="o" d="M238 232.2Q300 233.8 350 231.8" fill="none"/>
+      <path class="o" d="M180 232V190" fill="none"/>
+      <path class="o" d="M180 191l22 6.5l-22 6.5Z" fill="#D62828"/>
+      <text x="180" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500" fill="#1C1B18">halfway</text>
+    </svg>
+  </div>
+  <a class="cue" href="#track"><i></i>Scroll to begin</a>
+</header>
+
+<style>
+.track{position:relative;height:440vh;height:440svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;max-width:860px;margin:0 auto;padding:70px max(16px,5vw) max(14px,env(safe-area-inset-bottom))}
+.lines{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-family:var(--serif);font-size:clamp(18px,4.9vw,25px);line-height:1.25;font-weight:430}
+.lines li{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease,color .55s ease}
+.lines li.on{opacity:1;transform:none}
+.lines li.old{color:#6f6a60}
+.scene{align-self:center;justify-self:center;width:min(calc(100% + 2 * max(16px,5vw)),700px,101svh);height:auto;max-height:100%;overflow:hidden;touch-action:pan-y}
+.status{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;text-align:center;font:500 14px var(--mono)}
+.status.go{color:var(--r)}
+.status.go::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--r);flex:none;animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.35}}
+.cloud{transform-box:fill-box;transform-origin:center;pointer-events:none;cursor:pointer;outline:none}
+.cloud.live{pointer-events:auto;animation:wob 1.7s ease-in-out infinite}
+.cloud.gone{opacity:0;pointer-events:none}
+.cloud:focus-visible .cb{stroke:#D62828;stroke-width:3.5}
+@keyframes wob{25%{transform:rotate(-1.4deg) scale(1.015)}75%{transform:rotate(1.4deg)}}
+.puff{transform-box:fill-box;transform-origin:center}
+.stm{transform-box:fill-box;transform-origin:50% 100%;animation:steam 2.8s ease-in-out infinite;opacity:0}
+@keyframes steam{0%{opacity:0;transform:translateY(5px) scaleY(.75)}40%{opacity:.6}100%{opacity:0;transform:translateY(-9px) scaleY(1.1)}}
+@media (min-width:900px){.stage{max-width:1240px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr) auto;column-gap:40px}.stage .txt{align-self:center}.scene{grid-column:2;grid-row:1;width:min(100%,101svh)}.status{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.stm{opacity:.5}}
+</style>
+<section class="track" id="track" aria-label="Chapters two to four">
+  <div class="stage">
+    <div class="txt">
+      <p class="lab" id="lab">Chapter 2 · Meeting halfway</p>
+      <ol class="lines" id="lines">
+        <li data-k="l1">We both got things wrong. That part is just true.</li>
+        <li data-k="l2">We both owned it, plainly, without anyone having to ask twice.</li>
+        <li data-k="l3">Nobody is keeping score. There isn't one.</li>
+        <li data-k="l4">So each of us walks half the way.</li>
+      </ol>
+    </div>
+    <svg class="scene" id="scene" viewBox="16 20 368 240" aria-label="Two friends walk toward each other along an ink path">
+      <circle cx="200" cy="118" r="58" fill="#F6C927"/>
+      <path id="base" fill="none" stroke="#1C1B18" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 8" opacity=".45"/>
+      <path id="trL" class="o" fill="none"/>
+      <path id="trR" class="o" fill="none"/>
+      <g id="table">
+        <path class="o" d="M150 172v4.5q50 13 100 0v-4.5" fill="#E9E0CC"/>
+        <ellipse class="o" cx="200" cy="172" rx="50" ry="7" fill="#FFFDF7"/>
+        <path class="o" d="M196 183h8l2.5 34h-13Z" fill="#3A3833"/>
+        <path class="o" d="M178 221.5q22-11 44 0Z" fill="#3A3833"/>
+        <path class="o" d="M188 171l3.5-14h17l3.5 14Z" fill="#F6C927"/>
+        <text x="200" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#1C1B18">ICH</text>
+        <g>
+          <ellipse class="o" cx="174" cy="170" rx="11" ry="2.6" fill="#FFFDF7"/>
+          <path class="o" d="M182 157q5.5 0 5 4q-.5 3.2-5.5 3.2" fill="none"/>
+          <path class="o" d="M166 155h16l-2 12q-6 2.6-12 0Z" fill="#FFFDF7"/>
+          <path d="M166.7 159.2h14.6l-.45 3h-13.7Z" fill="#D62828"/>
+          <ellipse cx="174" cy="155.4" rx="7.3" ry="1.5" fill="#6B3E26"/>
+          <path class="stm" d="M171 150q-3.5-5 0-10q3.5-5 0-10" fill="none" stroke="#1C1B18" stroke-width="1.6" stroke-linecap="round"/>
+          <path class="stm" style="animation-delay:-1.3s" d="M177 151q-3.5-5 0-10q3.5-5 0-10" fill="none" stroke="#1C1B18" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <g>
+          <ellipse class="o" cx="226" cy="170" rx="11" ry="2.6" fill="#FFFDF7"/>
+          <path class="o" d="M234 157q5.5 0 5 4q-.5 3.2-5.5 3.2" fill="none"/>
+          <path class="o" d="M218 155h16l-2 12q-6 2.6-12 0Z" fill="#FFFDF7"/>
+          <path d="M218.7 159.2h14.6l-.45 3h-13.7Z" fill="#D62828"/>
+          <ellipse cx="226" cy="155.4" rx="7.3" ry="1.5" fill="#6B3E26"/>
+          <path class="stm" style="animation-delay:-.6s" d="M223 150q-3.5-5 0-10q3.5-5 0-10" fill="none" stroke="#1C1B18" stroke-width="1.6" stroke-linecap="round"/>
+          <path class="stm" style="animation-delay:-2s" d="M229 151q-3.5-5 0-10q3.5-5 0-10" fill="none" stroke="#1C1B18" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g id="chars"></g>
+      <g id="cloud" class="cloud" role="button" tabindex="0" aria-label="Clear the scribble"></g>
+      <g id="fx"></g>
+    </svg>
+    <p class="status" id="status" aria-live="polite">Scroll to walk</p>
+  </div>
+</section>
+
+<style>
+.strip{max-width:1180px;margin:0 auto;padding:clamp(56px,9vw,110px) max(16px,5vw) clamp(40px,6vw,72px)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 20px;border-bottom:5px double var(--ink);padding-bottom:10px;margin-bottom:18px}
+.sh h2,.billsec h2{font-size:clamp(34px,8.6vw,52px)}
+.sh p{font:500 13px var(--mono);color:var(--mut)}
+.panels{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));padding:12px;border:3px solid var(--ink);background:var(--card);box-shadow:5px 5px 0 var(--ink)}
+.pn{margin:0;border:3px solid var(--ink);background:radial-gradient(circle,rgba(28,27,24,.09) 1.1px,transparent 1.6px) 0 0/7px 7px,var(--card);display:flex;flex-direction:column}
+.pn figcaption{display:flex;gap:10px;align-items:flex-start;background:var(--y);border-bottom:3px solid var(--ink);padding:9px 12px;font:650 16px/1.3 var(--sans)}
+.pn b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--y);font:700 13px var(--mono)}
+.pn svg{display:block;width:100%;height:auto;margin-top:auto}
+</style>
+<section class="strip" id="rules" aria-labelledby="rt">
+  <div class="sh"><h2 id="rt">New chapter rules</h2><p>The Sunday strip · three panels</p></div>
+  <div class="panels">
+    <figure class="pn"><figcaption><b>1</b><span data-k="r1">Zero weirdness, zero scorekeeping.</span></figcaption><svg viewBox="0 0 240 170" role="img" aria-label="The two friends shake hands under a scoreboard that reads zero to zero"></svg></figure>
+    <figure class="pn"><figcaption><b>2</b><span data-k="r2">Still allowed to send random reels.</span></figcaption><svg viewBox="0 0 240 170" role="img" aria-label="He holds up a phone playing a reel while she laughs"></svg></figure>
+    <figure class="pn"><figcaption><b>3</b><span data-k="r3">Always rooting for each other.</span></figcaption><svg viewBox="0 0 240 170" role="img" aria-label="Both friends cheer with their arms up"></svg></figure>
+  </div>
+</section>
+
+<style>
+.billsec{display:grid;justify-items:center;gap:14px;text-align:center;padding:clamp(40px,7vw,88px) max(16px,5vw) 56px}
+.billsec .sub{margin-bottom:12px}
+.bw{position:relative;isolation:isolate;width:min(100%,400px);transform:rotate(-.7deg);margin-bottom:12px}
+.bw::before{content:"";position:absolute;inset:10px 6px 6px;z-index:-1;box-shadow:0 18px 34px -10px rgba(28,27,24,.38)}
+.bill{position:relative;background:var(--card);padding:32px 20px 28px;text-align:left;font:14px/1.55 var(--mono);
+ -webkit-mask:radial-gradient(circle 6px at 9px 0,#0000 97%,#000) top/18px 51% repeat-x,radial-gradient(circle 6px at 9px 100%,#0000 97%,#000) bottom/18px 51% repeat-x;
+ mask:radial-gradient(circle 6px at 9px 0,#0000 97%,#000) top/18px 51% repeat-x,radial-gradient(circle 6px at 9px 100%,#0000 97%,#000) bottom/18px 51% repeat-x}
+.bh{text-align:center}
+.b1{font-weight:700;font-size:14px}
+.b2{font-weight:700;font-size:21px;letter-spacing:.03em;margin-top:2px}
+.b3{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;color:var(--mut)}
+.cut{border:0;border-top:2px dashed rgba(28,27,24,.45);margin:14px 0}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.items li{display:flex;align-items:baseline;gap:6px}
+.items li i{flex:1 1 12px;border-bottom:2px dotted rgba(28,27,24,.5);transform:translateY(-4px)}
+.items b{font-weight:700;white-space:nowrap}
+.ol{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px}
+.order{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:60px;padding:10px 12px;border:2px dashed var(--ink);border-radius:6px;background:#FFF3C9;text-align:left;cursor:pointer;font:700 15px/1.35 var(--mono)}
+.order small{display:flex;align-items:center;gap:6px;font:400 13px var(--mono);color:var(--mut)}
+.order:active{background:#FBE7A1}
+.ot{display:block}.ot.flip{animation:flip .32s cubic-bezier(.2,.8,.3,1)}
+@keyframes flip{from{opacity:0;transform:translateY(9px)}}
+.thanks{text-align:center;margin-top:16px;font-size:13px;color:var(--mut)}
+.stamp{position:absolute;left:50%;top:44%;width:80%;transform:translate(-50%,-50%) rotate(-13deg);opacity:0;pointer-events:none}
+.stamp.on{opacity:.9;animation:slam .45s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes slam{0%{opacity:0;transform:translate(-50%,-50%) rotate(-13deg) scale(1.9)}70%{opacity:.95;transform:translate(-50%,-50%) rotate(-13deg) scale(.95)}100%{opacity:.9;transform:translate(-50%,-50%) rotate(-13deg) scale(1)}}
+.cta{width:min(100%,400px);min-height:56px;border:0;border-radius:10px;background:var(--ink);color:var(--paper);font:700 17px var(--sans);cursor:pointer;box-shadow:4px 4px 0 var(--r);transition:transform .12s,box-shadow .12s}
+.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--r)}
+.cta:disabled{cursor:default;background:#3A3833;color:#EDE6D6;box-shadow:4px 4px 0 var(--y)}
+.after{display:grid;gap:6px;justify-items:center;max-width:34ch;animation:flip .5s ease}
+.after[hidden]{display:none}
+.after p{font:600 17px/1.45 var(--sans)}
+.link{background:none;border:0;min-height:44px;padding:0 6px;font:500 14px var(--mono);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+#conf i{position:absolute;border:1px solid rgba(28,27,24,.55);border-radius:1px}
+</style>
+<section class="billsec" id="pass" aria-labelledby="bt">
+  <p class="lab">Chapter 5 · The bill</p>
+  <h2 id="bt">Clean slate, on the house</h2>
+  <p class="sub">Pick something low-key, then stamp it.</p>
+  <div class="bw">
+    <div class="bill">
+      <div class="bh">
+        <p class="b1">INDIAN COFFEE HOUSE • IISERB</p>
+        <p class="b2">CLEAN SLATE PASS</p>
+        <p class="b3"><span>Bhopal</span><span id="bdate">Today</span><span>Table 02</span></p>
+      </div>
+      <hr class="cut">
+      <ul class="items">
+        <li><span>Past mistakes</span><i></i><b>OWNED</b></li>
+        <li><span>Keeping score</span><i></i><b>Rs. 0.00</b></li>
+        <li><span>Fresh start as friends</span><i></i><b>INCLUDED</b></li>
+      </ul>
+      <hr class="cut">
+      <p class="ol"><span>Your order</span><span id="ocount">1 of 3</span></p>
+      <button class="order" id="order" type="button" aria-describedby="ohint">
+        <span class="ot" id="otext" aria-live="polite">Coffee &amp; catch-up at ICH</span>
+        <small id="ohint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg>Tap to change</small>
+      </button>
+      <hr class="cut">
+      <ul class="items">
+        <li><span>Total</span><i></i><b>Rs. 0.00</b></li>
+        <li><span>Settled by</span><i></i><b>both of us</b></li>
+      </ul>
+      <p class="thanks">Thank you. Visit again.</p>
+      <div class="stamp" id="stamp" aria-hidden="true">
+        <svg viewBox="0 0 240 110">
+          <rect x="5" y="5" width="230" height="100" rx="12" fill="none" stroke="#D62828" stroke-width="6"/>
+          <rect x="15" y="15" width="210" height="80" rx="6" fill="none" stroke="#D62828" stroke-width="2"/>
+          <text x="120" y="62" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="28" fill="#D62828" letter-spacing=".5">NEW CHAPTER</text>
+          <text id="sdate" x="120" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#D62828">ICH • IISERB</text>
+          <g id="specks" fill="#FFFDF7"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <button class="cta" id="stampBtn" type="button">Stamp &amp; Start Fresh</button>
+  <div class="after" id="after" hidden>
+    <p data-k="note">Screenshot this with your pick and send it over. No rush.</p>
+    <button class="link" id="copyMsg" type="button">Or copy it as a message</button>
+  </div>
+</section>
+
+<style>
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;max-width:1180px;margin:0 auto;padding:18px max(16px,5vw) max(24px,env(safe-area-inset-bottom));border-top:5px double var(--ink);font:500 13px var(--mono);color:var(--mut)}
+.drawer{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(28,27,24,.45)}
+.drawer[hidden]{display:none}
+.dp{width:min(100%,560px);max-height:88vh;max-height:88svh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border:3px solid var(--ink);border-bottom:0;border-radius:16px 16px 0 0;padding:16px 16px max(18px,env(safe-area-inset-bottom))}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.dh h2{font-size:30px}
+.dn{font-size:14px;color:var(--mut);margin-bottom:14px}
+.dp label{display:grid;gap:5px;margin-bottom:12px;font:500 13px var(--mono)}
+.dp input,.dp textarea{width:100%;font:16px/1.4 var(--sans);padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical}
+.da{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;background:var(--paper)}
+.bt{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:8px;background:var(--card);font:600 15px var(--sans);cursor:pointer}
+.bt.p{background:var(--ink);color:var(--paper)}
+#dmsg{font:500 13px var(--mono);color:var(--r);min-height:20px;margin-top:6px}
+#dlink{margin-top:8px}
+</style>
+<footer class="foot"><span>Vol. II: Starting Fresh</span><span>Drawn for a table at ICH, IISERB</span></footer>
+
+<div id="conf" aria-hidden="true"></div>
+
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="dp">
+    <div class="dh"><h2 id="dt">Customize</h2><button class="bt" id="dclose" type="button">Done</button></div>
+    <p class="dn" id="dnote">Edits show up live. Copy a link to share your version.</p>
+    <form id="dform" autocomplete="off"></form>
+    <div class="da"><button class="bt p" id="dshare" type="button">Copy share link</button><button class="bt" id="dreset" type="button">Reset text</button></div>
+    <input id="dlink" readonly hidden aria-label="Share link">
+    <p id="dmsg" aria-live="polite"></p>
+  </div>
+</div>
+
+<div hidden id="copy">
+  <span data-k="cleared">Cleared. Not forgotten, just out of the way.</span>
+  <span data-k="final">Same table. New terms.</span>
+  <span data-k="o1">Coffee &amp; catch-up at ICH</span>
+  <span data-k="o2">Dosa &amp; snacks run</span>
+  <span data-k="o3">Coffee + quick campus walk</span>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INK='#1C1B18',Y='#F6C927',R='#D62828',PAPER='#FFFDF7';
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+const n1=v=>(+v).toFixed(1);
+
+/* ---------- copy / customize ---------- */
+const KEYS=[['vol','Volume line'],['title','Title'],['issue','Issue line'],['sub','Cover line',1],['l1','Path line 1',1],['l2','Path line 2',1],['l3','Path line 3',1],['l4','Path line 4 (after the scribble)',1],['cleared','When the scribble clears',1],['final','At the table',1],['r1','Rule 1',1],['r2','Rule 2',1],['r3','Rule 3',1],['o1','Order option 1'],['o2','Order option 2'],['o3','Order option 3'],['note','After stamping',1]];
+const DEF={};
+$$('[data-k]').forEach(el=>{const k=el.dataset.k;if(!(k in DEF))DEF[k]=el.textContent.trim()});
+const enc=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const clean=o=>{const r={};if(o&&typeof o==='object')for(const k in DEF)if(typeof o[k]==='string')r[k]=o[k].slice(0,300);return r};
+let saved={},fromUrl={};
+try{saved=clean(JSON.parse(localStorage.getItem('starting-fresh-copy')||'{}'))}catch(e){}
+try{const c=new URLSearchParams(location.search).get('c');if(c)fromUrl=clean(JSON.parse(dec(c)))}catch(e){}
+const cfg={...DEF,...saved,...fromUrl};
+const diff=()=>Object.fromEntries(Object.entries(cfg).filter(([k,v])=>DEF[k]!==v));
+function apply(){$$('[data-k]').forEach(el=>{const v=cfg[el.dataset.k];if(v!=null&&el.textContent!==v)el.textContent=v});showOrder(false);kick()}
+
+/* ---------- character drawing ---------- */
+const MOUTH={smile:'M-7 -73Q0 -67 7 -73',big:'M-8.5 -74Q0 -62 8.5 -74Q0 -71 -8.5 -74Z',flat:'M-5.5 -71.5Q0 -72.6 5.5 -71.5',o:'M-3 -72a3 3.6 0 1 0 6 0a3 3.6 0 1 0 -6 0Z'};
+const FILLED={big:1,o:1};
+function ch(o){
+  const g=o.k==='g',id=o.id,I=s=>id?` id="${id}-${s}"`:'';
+  const skin=g?'#E2AA7E':'#C48A5C',top=g?R:Y,hair=g?'#2B211C':INK,dark='#3A3833';
+  const s=o.s||1,m=o.mouth||'smile',look=o.look??.6,d=o.dir??1,bl=n1(o.blink??Math.random()*4);
+  const leg=sd=>{const hx=sd*7,a=(sd<0?o.legL:o.legR)||0;
+    return `<g${I(sd<0?'legL':'legR')} transform="rotate(${a} ${hx} -30)">`+
+      (g?`<path class="o" d="M${hx-3.2} -32V-6h6.4V-32Z" fill="${skin}"/>`:`<path class="o" d="M${hx-5.5} -36V-6h11V-36Z" fill="${dark}"/>`)+
+      `<path class="o" d="M${hx-6} -6.5h9.5q6 0 6 4.6q0 1.9-1.9 1.9h-13.4q-1.6 0-1.6-1.9Z" fill="${INK}"/>`+
+      (g?`<path d="M${hx-4.5} -5.6h7" stroke="${Y}" stroke-width="1.6" stroke-linecap="round"/>`:'')+`</g>`};
+  const arm=sd=>{const sx=sd*14,a=(sd<0?o.armL:o.armR)??(sd<0?8:-8);
+    return `<g${I(sd<0?'armL':'armR')} transform="rotate(${a} ${sx} -57)"><path class="o" d="M${sx-4.6} -58L${sx-4} -38Q${sx} -35.6 ${sx+4} -38L${sx+4.6} -58Z" fill="${top}"/><circle class="o" cx="${sx}" cy="-33" r="4.3" fill="${skin}"/></g>`};
+  const H=g?-31:-28;
+  return `<g${id?` id="${id}"`:''} transform="translate(${o.x||0} ${o.y||0}) scale(${s*d} ${s})">`+
+  `<ellipse cx="0" cy="1" rx="21" ry="3.6" fill="${INK}" opacity=".13"/><g${I('body')}>`+
+  (g?`<g${I('tail')} transform="rotate(0 -15 -104)"><path class="o" d="M-15 -107C-33 -106 -41 -88 -35 -69C-32 -77 -28 -82 -25 -86C-27 -79 -25 -73 -21 -69C-23 -83 -17 -96 -11 -103Z" fill="${hair}"/></g>`:'')+
+  leg(-1)+leg(1)+
+  (g?`<path class="o" d="M-14 -35L-19.5 -18Q0 -14.5 19.5 -18L14 -35Z" fill="${dark}"/>`:'')+
+  `<path class="o" d="M-14 -61Q-19.5 -50 -17.5 ${H}Q0 ${H+3} 17.5 ${H}Q19.5 -50 14 -61Q0 -66 -14 -61Z" fill="${top}"/>`+
+  `<path d="M-16.5 ${H-4}Q0 ${H-1} 16.5 ${H-4}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`+
+  (g?`<path class="o" d="M-9.5 -62.5Q-9 -55.5 0 -57.5Q9 -55.5 9.5 -62.5Q0 -59.5 -9.5 -62.5Z" fill="${Y}"/><g fill="${Y}" stroke="${INK}" stroke-width="1.2"><circle cx="0" cy="-49" r="1.7"/><circle cx="0" cy="-42" r="1.7"/></g>`
+     :`<path class="o" d="M-8 -62.5L-1 -56.5L-6 -54ZM8 -62.5L1 -56.5L6 -54Z" fill="#fff" stroke-width="1.8"/>`)+
+  arm(-1)+arm(1)+
+  `<circle class="o" cx="-24" cy="-82" r="5" fill="${skin}"/><circle class="o" cx="24" cy="-82" r="5" fill="${skin}"/><circle class="o" cx="0" cy="-84" r="25" fill="${skin}"/>`+
+  `<g${I('face')} transform="translate(${n1(look*5)} 0)">`+
+  `<circle cx="-13.5" cy="-76" r="4" fill="${R}" opacity=".22"/><circle cx="13.5" cy="-76" r="4" fill="${R}" opacity=".22"/>`+
+  `<g class="eye" style="animation-delay:-${bl}s"><ellipse cx="-8" cy="-86" rx="2.2" ry="3.1" fill="${INK}"/><ellipse cx="8" cy="-86" rx="2.2" ry="3.1" fill="${INK}"/></g>`+
+  (g?'':`<g fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"><circle cx="-8" cy="-86" r="6.6"/><circle cx="8" cy="-86" r="6.6"/><path d="M-1.6 -86.6Q0 -88.4 1.6 -86.6M-14.6 -87.5L-22 -89.5M14.6 -87.5L22 -89.5"/></g>`)+
+  `<path d="M1.2 -81.5q2.6 1.6 0 3.2" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`+
+  `<path${I('mouth')} d="${MOUTH[m]}" fill="${FILLED[m]?INK:'none'}" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>`+
+  (g?`<path class="o" d="M-26.5 -79C-31 -104 -12 -115.5 3 -113.5C18 -112 29.5 -101 26.5 -79C25 -88 21 -94 15 -96.5C8 -92 -4 -91.5 -12 -97.5C-17.5 -93 -23.5 -88.5 -26.5 -79Z" fill="${hair}"/><ellipse class="o" cx="-15" cy="-105" rx="4" ry="5.6" fill="${Y}" transform="rotate(-35 -15 -105)"/><circle cx="-24.5" cy="-74" r="1.9" fill="${Y}" stroke="${INK}" stroke-width="1"/><circle cx="24.5" cy="-74" r="1.9" fill="${Y}" stroke="${INK}" stroke-width="1"/>`
+     :`<path class="o" d="M-25.5 -85C-28.5 -106 -12 -114.5 2 -113.5C17 -112.5 28.5 -102 25.5 -85C22 -92.5 16 -97 9 -94C5.5 -100 -2.5 -101 -7.5 -95C-12.5 -99.5 -21 -97 -25.5 -85Z" fill="${hair}"/>`)+
+  `<path${I('sweat')} opacity="${o.sweat?1:0}" class="o" d="M22 -104q4.5 5.5 0 7.6q-4.5-2.1 0-7.6Z" fill="#fff" stroke-width="1.6"/>`+
+  `</g></g>`;
+}
+
+/* ---------- curve helpers ---------- */
+function cr(p,closed){
+  const n=p.length,g=i=>closed?p[(i+n)%n]:p[clamp(i,0,n-1)];
+  let d=`M${n1(p[0][0])} ${n1(p[0][1])}`;
+  for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);
+    d+=`C${n1(b[0]+(c[0]-a[0])/6)} ${n1(b[1]+(c[1]-a[1])/6)} ${n1(c[0]-(e[0]-b[0])/6)} ${n1(c[1]-(e[1]-b[1])/6)} ${n1(c[0])} ${n1(c[1])}`}
+  return d+(closed?'Z':'');
+}
+function wav(x0,x1,y,seed,n=10){const r=rng(seed),p=[];for(let i=0;i<=n;i++)p.push([x0+(x1-x0)*i/n,y+(i&&i<n?(r()-.5)*2.6:0)]);return cr(p)}
+function blob(cx,cy,rx,ry,n,seed){const r=rng(seed),p=[];for(let i=0;i<n;i++){const a=i/n*6.2832,k=(i%2?1:.86)+(r()-.5)*.06;p.push([cx+Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k])}return cr(p,true)}
+function scrib(cx,cy,rx,ry,seed){const r=rng(seed),p=[];
+  for(let j=0;j<12;j++){const ox=cx+(r()-.5)*rx*1.15,oy=cy+(r()-.5)*ry*.95,lx=rx*(.16+r()*.26),ly=ry*(.2+r()*.3),a0=r()*6.28,dir=r()<.5?1:-1,steps=9+Math.round(r()*5);
+    for(let i=0;i<steps;i++){const a=a0+dir*i/9*6.2832;let x=ox+Math.cos(a)*lx*(.85+r()*.3),y=oy+Math.sin(a)*ly*(.85+r()*.3);const nx=(x-cx)/rx,ny=(y-cy)/ry,dd=Math.hypot(nx,ny);if(dd>.9){x=cx+nx/dd*.9*rx;y=cy+ny/dd*.9*ry}p.push([x,y])}}
+  return cr(p)}
+const spark=(x,y,r,f)=>`<path class="o" stroke-width="1.6" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${f}"/>`;
+
+/* ---------- cover art ---------- */
+$('#coverArt').insertAdjacentHTML('beforeend',ch({k:'b',x:82,y:232,s:1.08,look:.9,blink:.3})+ch({k:'g',x:278,y:232,s:1.08,dir:-1,look:.9,blink:2.6}));
+
+/* ---------- strip panels ---------- */
+const gl=seed=>`<path class="o" fill="none" d="${wav(0,240,158.5,seed,8)}"/>`;
+const PANELS=[
+  ()=>gl(3)+`<path d="M100 0V14M132 0V14" stroke="${INK}" stroke-width="1.6"/><rect class="o" x="90" y="12" width="52" height="28" rx="3" fill="${PAPER}"/><text x="116" y="31.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15" fill="${INK}">0 : 0</text>`+
+     ch({k:'b',x:80,y:158,s:.95,look:.7,armR:-70,blink:1})+ch({k:'g',x:152,y:158,s:.95,dir:-1,look:.7,armR:-70,blink:3}),
+  ()=>gl(5)+ch({k:'b',x:72,y:158,s:.95,look:.6,armR:-135,blink:2})+
+     `<rect x="94" y="61" width="17" height="27" rx="3" fill="${INK}" class="o"/><rect x="96.5" y="64" width="12" height="19" rx="1" fill="${Y}"/><path d="M100 69.5l5 4l-5 4Z" fill="${R}"/><circle class="o" cx="101.4" cy="88" r="4.1" fill="#C48A5C"/><path d="M116 64q5 6 0 12M120.5 60q8.5 10 0 20" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`+
+     ch({k:'g',x:166,y:158,s:.95,dir:-1,look:.6,mouth:'big',blink:.5})+`<text x="214" y="38" transform="rotate(-9 214 38)" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="16" fill="${R}">ha ha</text>`,
+  ()=>gl(9)+spark(34,42,10,Y)+spark(206,36,11,Y)+spark(120,24,8,Y)+spark(200,92,6,R)+spark(42,98,6,R)+
+     ch({k:'b',x:84,y:158,s:.95,look:.35,mouth:'big',armL:160,armR:-160,blink:1.4})+ch({k:'g',x:156,y:158,s:.95,dir:-1,look:.35,mouth:'big',armL:160,armR:-160,blink:3.3})
+];
+$$('.pn svg').forEach((s,i)=>s.innerHTML=PANELS[i]());
+
+/* ---------- scene ---------- */
+const GY=222,GATE=.36,SETTLE=.76,AUTO=.56;
+const track=$('#track'),scene=$('#scene'),cloud=$('#cloud'),fx=$('#fx'),lab=$('#lab'),status=$('#status'),lines=$$('#lines li');
+$('#base').setAttribute('d',wav(0,400,GY+.5,11,14));
+const trL=$('#trL'),trR=$('#trR');
+trL.setAttribute('d',wav(0,200,GY+.5,21,7));trR.setAttribute('d',wav(400,200,GY+.5,31,7));
+const LL=trL.getTotalLength?trL.getTotalLength():210,LR=trR.getTotalLength?trR.getTotalLength():210;
+trL.setAttribute('stroke-dasharray',`${n1(LL)} ${n1(LL)}`);trR.setAttribute('stroke-dasharray',`${n1(LR)} ${n1(LR)}`);
+cloud.innerHTML=`<path class="o cb" stroke-width="2" d="${blob(200,168,92,62,18,4)}" fill="#F1EADB"/><path d="${scrib(200,168,80,52,17)}" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/><path class="o" stroke-width="2" d="M256 118l-10 16h8l-6 14l14-19h-8l6-11Z" fill="${Y}"/>${spark(146,196,8,R)}<path d="M244 198c0-3 5-3 5 0s-7 5-8 0s4-9 10-6" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+
+const xAt=e=>e<=.02?30:e<=GATE?30+(e-.02)/(GATE-.02)*56:e<=.74?86+(e-GATE)/(.74-GATE)*60:146;
+const C=[{k:'b',base:1},{k:'g',base:-1}];
+const st={p:0,cur:0,cleared:false,clearT:0};
+const readP=()=>{const r=track.getBoundingClientRect(),t=r.height-innerHeight;st.p=t>0?clamp(-r.top/t,0,1):0};
+readP();st.cur=Math.min(st.p,GATE);
+if(st.p>AUTO){st.cleared=true;st.cur=st.p;cloud.classList.add('gone')}
+const x0=xAt(st.cur);
+$('#chars').innerHTML=C.map((c,i)=>ch({k:c.k,id:'c'+i,x:i?400-x0:x0,y:GY,dir:c.base,look:.6,blink:i*2.1})).join('');
+C.forEach((c,i)=>{c.root=document.getElementById('c'+i);for(const p of ['body','legL','legR','armL','armR','face','mouth','tail','sweat'])c[p]=document.getElementById(`c${i}-${p}`);Object.assign(c,{x:i?400-x0:x0,dir:c.base,ph:i?Math.PI:0,amp:0,m:'smile'})});
+const set=(el,a,v)=>{if(el&&el['_'+a]!==v){el['_'+a]=v;el.setAttribute(a,v)}};
+
+let raf=0,last=0,look=.6,settle=0;
+function frame(t){
+  const dt=last?Math.min(64,t-last):16.7;last=t;
+  const k=RM?1:1-Math.pow(.87,dt/16.7);
+  if(!st.cleared&&st.p>AUTO)poof();
+  const tg=st.cleared?st.p:Math.min(st.p,GATE);
+  st.cur+=(tg-st.cur)*k;if(Math.abs(tg-st.cur)<1e-4)st.cur=tg;
+  const e=st.cur,bx=xAt(e),sT=e>=SETTLE?1:0,walking=e>.02&&e<SETTLE;
+  settle+=(sT-settle)*(RM?1:1-Math.pow(.9,dt/16.7));if(Math.abs(sT-settle)<.002)settle=sT;
+  const lT=sT?.3:walking?1:.6;look+=(lT-look)*(RM?1:.12);if(Math.abs(lT-look)<.002)look=lT;
+  let busy=tg!==st.cur||settle!==sT||look!==lT;
+  let m='smile';
+  if(!st.cleared&&e>GATE-.025)m='flat';
+  else if(st.cleared&&t-st.clearT<700){m='o';busy=true}
+  else if(sT)m='big';
+  C.forEach((c,i)=>{
+    const nx=i?400-bx:bx,dx=nx-c.x;c.x=nx;
+    if(Math.abs(dx)>.05)c.dir=Math.sign(dx);
+    if(settle>.5||e<=.02)c.dir=c.base;
+    if(!RM){c.ph+=Math.abs(dx)*.21;const ta=clamp(Math.abs(dx)/.45,0,1);c.amp+=(ta-c.amp)*.2;if(c.amp<.004)c.amp=0;else busy=true}
+    const sw=Math.sin(c.ph)*c.amp,bob=-Math.abs(Math.cos(c.ph))*c.amp*2.2;
+    set(c.root,'transform',`translate(${c.x.toFixed(2)} ${GY}) scale(${c.dir} 1)`);
+    set(c.body,'transform',`translate(0 ${bob.toFixed(2)})`);
+    set(c.legL,'transform',`rotate(${n1(sw*20)} -7 -30)`);
+    set(c.legR,'transform',`rotate(${n1(-sw*20)} 7 -30)`);
+    set(c.armL,'transform',`rotate(${n1(8-sw*18)} -14 -57)`);
+    set(c.armR,'transform',`rotate(${n1(-8+sw*18-66*settle)} 14 -57)`);
+    set(c.face,'transform',`translate(${(look*5).toFixed(2)} 0)`);
+    if(c.tail)set(c.tail,'transform',`rotate(${n1(sw*9-c.amp*6)} -15 -104)`);
+    if(m!==c.m){c.m=m;set(c.mouth,'d',MOUTH[m]);set(c.mouth,'fill',FILLED[m]?INK:'none');set(c.sweat,'opacity',m==='flat'?'1':'0')}
+  });
+  const f=Math.min(1,bx/200*(1-settle)+settle);
+  set(trL,'stroke-dashoffset',n1(LL*(1-f)));set(trR,'stroke-dashoffset',n1(LR*(1-f)));
+  const p=st.p,on=[p>=.03,p>=.12,p>=.22,st.cleared&&p>=.44],lo=on.lastIndexOf(true);
+  lines.forEach((li,i)=>{li.classList.toggle('on',on[i]);li.classList.toggle('old',on[i]&&i<lo)});
+  const block=!st.cleared&&p>=.28;
+  const lt=sT?'Chapter 4 · The ICH table':(p>=.28||st.cleared)?'Chapter 3 · Clearing the slate':'Chapter 2 · Meeting halfway';
+  if(lab.textContent!==lt)lab.textContent=lt;
+  const s=sT?cfg.final:st.cleared?cfg.cleared:block?'Tap or swipe the scribble away':'Scroll to walk';
+  if(status.textContent!==s)status.textContent=s;
+  status.classList.toggle('go',block);cloud.classList.toggle('live',block);
+  if(busy)raf=requestAnimationFrame(frame);else{raf=0;last=0}
+}
+function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+
+function poof(){
+  if(st.cleared)return;
+  st.cleared=true;st.clearT=performance.now();
+  cloud.classList.remove('live');
+  if(!RM&&cloud.animate){
+    cloud.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.14)',opacity:0}],{duration:420,easing:'cubic-bezier(.3,.7,.4,1)',fill:'forwards'});
+    const r=rng((Date.now()%9973)+7);let h='';
+    for(let i=0;i<14;i++){const a=i/14*6.2832+r()*.3;h+=`<circle class="o puff" stroke-width="2" cx="${n1(200+Math.cos(a)*80)}" cy="${n1(168+Math.sin(a)*52)}" r="${n1(6+r()*8)}" fill="${PAPER}" data-a="${a.toFixed(3)}"/>`}
+    for(let i=0;i<10;i++){const a=i/10*6.2832+.3;h+=`<path class="o puff" stroke-width="2" fill="none" d="M${n1(200+Math.cos(a)*98)} ${n1(168+Math.sin(a)*66)}L${n1(200+Math.cos(a)*114)} ${n1(168+Math.sin(a)*78)}" data-a="${a.toFixed(3)}"/>`}
+    fx.innerHTML=h;
+    fx.querySelectorAll('.puff').forEach((el,i)=>{const a=+el.dataset.a,d=el.tagName==='path'?20:36;
+      el.animate([{transform:'translate(0px,0px) scale(1)',opacity:1},{transform:`translate(${n1(Math.cos(a)*d)}px,${n1(Math.sin(a)*d*.7)}px) scale(.25)`,opacity:0}],{duration:620+i*9,easing:'cubic-bezier(.15,.7,.3,1)',fill:'forwards'})});
+    setTimeout(()=>{fx.innerHTML='';cloud.classList.add('gone')},1000);
+  }else cloud.classList.add('gone');
+  kick();
+}
+let px=null,py=0;
+cloud.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY});
+cloud.addEventListener('pointermove',e=>{if(px!==null&&Math.hypot(e.clientX-px,e.clientY-py)>24)poof()});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>cloud.addEventListener(ev,()=>{px=null}));
+cloud.addEventListener('click',poof);
+cloud.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poof()}});
+addEventListener('scroll',()=>{readP();kick()},{passive:true});
+addEventListener('resize',()=>{readP();kick()});
+
+/* ---------- bill ---------- */
+const today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+$('#bdate').textContent=today;
+$('#sdate').textContent=`${today.toUpperCase()} • ICH IISERB`;
+{const r=rng(42);let h='';for(let i=0;i<70;i++)h+=`<circle cx="${n1(8+r()*224)}" cy="${n1(8+r()*94)}" r="${n1(.4+r()*1.5)}"/>`;$('#specks').innerHTML=h}
+let oi=0;
+const otext=$('#otext'),opts=()=>[cfg.o1,cfg.o2,cfg.o3];
+function showOrder(anim){otext.textContent=opts()[oi];$('#ocount').textContent=`${oi+1} of 3`;if(anim&&!RM){otext.classList.remove('flip');void otext.offsetWidth;otext.classList.add('flip')}}
+$('#order').addEventListener('click',()=>{oi=(oi+1)%3;showOrder(true)});
+const stampBtn=$('#stampBtn');
+stampBtn.addEventListener('click',()=>{
+  $('#stamp').classList.add('on');
+  stampBtn.disabled=true;stampBtn.textContent='Stamped. New chapter.';
+  $('#after').hidden=false;
+  confetti(stampBtn);
+});
+$('#copyMsg').addEventListener('click',async e=>{
+  const b=e.currentTarget,msg=`Clean Slate Pass, stamped ${today}. My pick: ${opts()[oi]}.`;
+  try{await navigator.clipboard.writeText(msg);b.textContent='Copied. Paste it in your chat.'}catch(err){b.textContent=msg}
+});
+function confetti(el){
+  if(RM||!document.body.animate)return;
+  const b=el.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+8,box=$('#conf'),cols=[Y,R,INK,PAPER,Y,R];
+  for(let i=0;i<44;i++){
+    const d=document.createElement('i');
+    d.style.cssText=`left:${cx}px;top:${cy}px;background:${cols[i%6]};width:${n1(6+Math.random()*5)}px;height:${n1(9+Math.random()*7)}px`;
+    box.appendChild(d);
+    const dx=(Math.random()-.5)*Math.min(innerWidth,560),up=-(150+Math.random()*250),rot=(Math.random()-.5)*900;
+    d.animate([{transform:'translate(-50%,0) rotate(0deg)',opacity:1},{transform:`translate(calc(-50% + ${n1(dx*.6)}px),${n1(up)}px) rotate(${n1(rot*.5)}deg)`,opacity:1,offset:.42},{transform:`translate(calc(-50% + ${n1(dx)}px),${n1(up+400)}px) rotate(${n1(rot)}deg)`,opacity:0}],{duration:1500+Math.random()*700,easing:'cubic-bezier(.2,.6,.35,1)',fill:'forwards'}).onfinish=()=>d.remove();
+  }
+}
+
+/* ---------- sound: soft jazz piano, synthesized ---------- */
+const CH=[[41,57,60,64,67],[38,53,57,60,64],[43,58,62,65,69],[36,52,58,62,69]];
+const MEL=[65,67,69,72,74,77,79];
+const BEAT=60/68;
+let ac=null,bus,mg,son=false,iv=0,nt=0,stp=0,mi=3;
+function initAudio(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  mg=ac.createGain();mg.gain.value=0;
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2300;
+  bus=ac.createGain();bus.connect(lp);lp.connect(mg);
+  const dl=ac.createDelay(1),fb=ac.createGain(),dlp=ac.createBiquadFilter(),wet=ac.createGain();
+  dl.delayTime.value=.29;fb.gain.value=.3;dlp.type='lowpass';dlp.frequency.value=1500;wet.gain.value=.26;
+  lp.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(wet);wet.connect(mg);
+  mg.connect(ac.destination);
+}
+function note(m,t,v,len){
+  const f=440*Math.pow(2,(m-69)/12),g=ac.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);
+  g.gain.exponentialRampToValueAtTime(v*.3,t+.3);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  g.connect(bus);
+  [[1,1],[2,.3],[3,.09],[4.01,.04]].forEach(([h,a])=>{const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.value=f*h;o.detune.value=(Math.random()-.5)*7;og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+len+.05)});
+}
+function playStep(s,t){
+  const c=CH[s>>3],pos=s&7;
+  if(pos===0){note(c[0],t,.3,2.8);c.slice(1).forEach((m,i)=>note(m,t+.012+i*.022,.13,2.6))}
+  else if(pos===3){c.slice(2).forEach((m,i)=>note(m,t+i*.015,.075,1.1))}
+  else if(pos===4){note(c[0]+7,t,.16,1.4)}
+  if((pos===5||pos===7||pos===2)&&Math.random()<.3){mi=clamp(mi+(Math.random()<.5?-1:1)*(Math.random()<.7?1:2),0,MEL.length-1);note(MEL[mi],t,.1,1.5)}
+}
+function sched(){while(nt<ac.currentTime+.6){playStep(stp,nt);stp=(stp+1)%32;nt+=stp%2?BEAT*.62:BEAT*.38}}
+$('#snd').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{if(!ac)initAudio()}catch(err){return}
+  son=!son;b.setAttribute('aria-pressed',son);$('#sndt').textContent=son?'Sound on':'Sound off';
+  try{
+    if(son){await ac.resume();const t=ac.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(mg.gain.value,t);mg.gain.linearRampToValueAtTime(.22,t+1.4);
+      if(!iv){nt=ac.currentTime+.08;stp=0;sched();iv=setInterval(sched,120)}}
+    else{const t=ac.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(mg.gain.value,t);mg.gain.linearRampToValueAtTime(0,t+.5);
+      setTimeout(()=>{if(!son){clearInterval(iv);iv=0;ac.suspend()}},650)}
+  }catch(err){}
+});
+
+/* ---------- customize drawer ---------- */
+const drawer=$('#drawer'),dform=$('#dform'),dmsg=$('#dmsg'),dlink=$('#dlink');
+let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+if(framed)$('#dnote').textContent='Edits show up live and stay in this browser. Share links carry your edits once this file is hosted on your own site.';
+dform.innerHTML=KEYS.map(([k,l,ta])=>`<label for="f-${k}">${l}${ta?`<textarea id="f-${k}" data-f="${k}" rows="2"></textarea>`:`<input id="f-${k}" data-f="${k}">`}</label>`).join('');
+const fill=()=>$$('[data-f]').forEach(el=>el.value=cfg[el.dataset.f]);
+const save=()=>{try{localStorage.setItem('starting-fresh-copy',JSON.stringify(diff()))}catch(e){}};
+dform.addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;cfg[k]=e.target.value.slice(0,300);apply();save()});
+dform.addEventListener('submit',e=>e.preventDefault());
+let lastFocus=null;
+function openD(){if(!drawer.hidden)return;lastFocus=document.activeElement;fill();drawer.hidden=false;dmsg.textContent='';$('#dclose').focus()}
+function closeD(){drawer.hidden=true;if(location.hash==='#edit'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('#dclose').addEventListener('click',closeD);
+drawer.addEventListener('click',e=>{if(e.target===drawer)closeD()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden)closeD()});
+$('#dreset').addEventListener('click',()=>{Object.assign(cfg,DEF);fill();apply();save();dmsg.textContent='Back to the original text.'});
+$('#dshare').addEventListener('click',async()=>{
+  const u=new URL(location.href);u.hash='';u.search='';const d=diff();
+  if(Object.keys(d).length)u.searchParams.set('c',enc(JSON.stringify(d)));
+  const s=u.toString();dlink.hidden=false;dlink.value=s;
+  try{await navigator.clipboard.writeText(s);dmsg.textContent='Link copied.'}catch(e){dlink.focus();dlink.select();dmsg.textContent='Copy the link above.'}
+});
+const checkHash=()=>{if(location.hash==='#edit')openD()};
+addEventListener('hashchange',checkHash);
+let lp=0;const issue=$('#issue');
+issue.addEventListener('pointerdown',()=>{clearTimeout(lp);lp=setTimeout(openD,700)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>issue.addEventListener(ev,()=>clearTimeout(lp)));
+issue.addEventListener('contextmenu',e=>e.preventDefault());
+
+apply();checkHash();kick();
+}
+</script>
+</body>
+</html>
